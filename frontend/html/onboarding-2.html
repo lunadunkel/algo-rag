@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoRag — выбери уровень</title>
+    <link rel="stylesheet" href="../static/css/global.css">
+    <link rel="stylesheet" href="../static/css/onboarding.css">
+  </head>
+
+  <body>
+
+    <header class="topbar">
+      <span class="logo">AlgoRag</span>
+    </header>
+
+    <main>
+      <div class="onboarding-wrap">
+
+        <div class="step-pills">
+          <div class="step-pill active"></div>
+          <div class="step-pill active"></div>
+          <div class="step-pill"></div>
+        </div>
+
+        <h2>Как объяснять<br>удобнее всего?</h2>
+        <p class="subtitle">
+          Выбери стиль — его можно изменить в настройках в любой момент.
+        </p>
+
+        <div class="level-cards" id="level-cards">
+          <div class="level-card">
+            <div class="level-radio-dot"></div>
+            <div>
+              <h3>Объясни как школьнику</h3>
+              <p>Больше аналогий, меньше терминов. Если ты совсем с нуля — это твоё.</p>
+            </div>
+          </div>
+          <div class="level-card selected">
+            <div class="level-radio-dot"></div>
+            <div>
+              <h3>Объясни нормально</h3>
+              <p>Понятно, без лишних упрощений. Хороший старт для большинства.</p>
+            </div>
+          </div>
+          <div class="level-card">
+            <div class="level-radio-dot"></div>
+            <div>
+              <h3>Давай технически</h3>
+              <p>Точные термины, примеры кода. Если уже программируешь.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboarding-actions">
+          <a href="onboarding-1.html" class="btn-ghost">Назад</a>
+          <a href="onboarding-3.html" class="btn-primary">Далее</a>
+        </div>
+
+      </div>
+    </main>
+
+    <script type="module">
+      import { initLevelCards } from '../static/js/ui.js';
+      initLevelCards(document.getElementById('level-cards'));
+    </script>
+
+  </body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoRag — главная</title>
+    <link rel="stylesheet" href="../static/css/global.css">
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+  </head>
+
+  <body>
+
+    <header class="topbar">
+      <a href="welcome.html" class="logo">AlgoRag</a>
+    </header>
+
+    <div class="page-layout">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="sidebar-avatar-row">
+            <div class="avatar">AR</div>
+            <div class="avatar-info">
+              <strong>Алгорегик.</strong>
+              <span>@algorag4ik</span>
+            </div>
+          </div>
+          <a href="profile.html" class="sidebar-settings-link">Настройки профиля</a>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="active"><span class="nav-icon">⊞</span> Главная</a>
+          <a href="roadmap.html"><span class="nav-icon">↓</span> Мой план</a>
+          <a href="task.html"><span class="nav-icon">→</span> Продолжить</a>
+          <a href="profile.html" class="bottom"><span class="nav-icon">○</span> Профиль</a>
+        </nav>
+      </aside>
+
+      <!-- Main -->
+      <main class="main-content">
+
+        <div class="dash-greeting">
+          <p class="eyebrow">Добро пожаловать</p>
+          <h2>Продолжаем, АлгоРегик</h2>
+        </div>
+
+        <div class="dash-grid">
+
+          <!-- Left column -->
+          <div>
+
+            <!-- Current topic -->
+            <div class="card current-topic-card">
+              <p class="card-label">Для изучения дальше</p>
+              <h3 class="card-title">Массивы: базовые операции</h3>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 12.5%"></div>
+              </div>
+              <div class="progress-meta">
+                <span class="progress-pct">12.5%</span>
+                <span class="progress-rest">3005 задач</span>
+              </div>
+              <a href="task.html" class="continue-pill">Продолжить →</a>
+            </div>
+
+            <!-- Activity -->
+            <div class="card">
+              <p class="card-label" style="margin-bottom: 14px;">Недавняя активность</p>
+              <p class="activity-text">
+                Вчера — 3 задачи по теме «Что такое алгоритм»<br>
+                <span style="color: var(--ink3);">Серия: 2 дня подряд</span>
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Right column: topics -->
+          <div class="card">
+            <p class="card-label" style="margin-bottom: 16px;">Изученные темы</p>
+
+            <div class="topic-row">
+              <div class="icon-tile ic-blue">📊</div>
+              <div class="topic-info">
+                <div class="topic-name">Структуры данных</div>
+                <div class="topic-pct">5% прогресс</div>
+                <div class="progress-mini-track">
+                  <div class="progress-mini-fill" style="width: 5%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="topic-row">
+              <div class="icon-tile ic-neutral">⚙</div>
+              <div class="topic-info">
+                <div class="topic-name">Алгоритмы</div>
+                <div class="topic-pct">2% прогресс</div>
+                <div class="progress-mini-track">
+                  <div class="progress-mini-fill" style="width: 2%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="topic-row">
+              <div class="icon-tile ic-amber">✦</div>
+              <div class="topic-info">
+                <div class="topic-name">Советы</div>
+                <div class="topic-pct">75% прогресс</div>
+                <div class="progress-mini-track">
+                  <div class="progress-mini-fill" style="width: 75%; background: var(--green-icon);"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div><!-- /.dash-grid -->
+
+      </main>
+
+    </div><!-- /.page-layout -->
+
+  </body>
+
+</html>

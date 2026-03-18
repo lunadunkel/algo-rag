@@ -1,0 +1,35 @@
+<!--
+  _sidebar.html
+  Это фрагмент, НЕ самостоятельная страница.
+  Копируй содержимое в <div class="sidebar"> на нужных страницах.
+  При интеграции с бэкендом (Jinja2 / Nunjucks) вынеси в отдельный partial и подключай через include.
+
+  Пример Jinja2:  {% include '_sidebar.html' %}
+  Пример Nunjucks: {% include "_sidebar.html" %}
+-->
+
+<div class="sidebar-top">
+  <div class="sidebar-avatar-row">
+    <div class="avatar">МИ</div>
+    <div class="avatar-info">
+      <strong>Алгорегик</strong>
+      <span>@algorag4ik</span>
+    </div>
+  </div>
+  <a href="profile.html" class="sidebar-settings-link">Настройки профиля</a>
+</div>
+
+<nav class="sidebar-nav">
+  <a href="dashboard.html" class="{% if page == 'dashboard' %}active{% endif %}">
+    <span class="nav-icon">⊞</span> Главная
+  </a>
+  <a href="roadmap.html" class="{% if page == 'roadmap' %}active{% endif %}">
+    <span class="nav-icon">↓</span> Мой план
+  </a>
+  <a href="task.html" class="{% if page == 'task' %}active{% endif %}">
+    <span class="nav-icon">→</span> Продолжить
+  </a>
+  <a href="profile.html" class="bottom {% if page == 'profile' %}active{% endif %}">
+    <span class="nav-icon">○</span> Профиль
+  </a>
+</nav>

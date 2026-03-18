@@ -1,0 +1,175 @@
+/* onboarding.css */
+
+.onboarding-wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 56px 32px;
+}
+
+.onboarding-wrap h2 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.onboarding-wrap > .subtitle {
+  font-size: 14px;
+  color: var(--ink2);
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 36px;
+}
+
+/* Checkbox groups */
+.topic-group        { margin-bottom: 28px; }
+.topic-group-label  {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+}
+
+.checks-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.check-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+.check-card:hover            { border-color: var(--border); background: var(--surface2); }
+.check-card.is-checked       { border-color: var(--accent-soft); }
+
+.check-box {
+  width: 16px; height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  background: var(--surface);
+  transition: all 0.15s;
+}
+.check-card.is-checked .check-box {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.check-label { font-size: 13px; color: var(--ink); }
+
+/* Level cards in onboarding */
+.level-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.onboarding-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ─── Состояния инпутов после валидации ─────────────────────────────────── */
+
+.form-input.is-invalid {
+  border-color: var(--danger-border, #DFB8B8);
+  background: var(--danger-bg, #F5EDED);
+}
+.form-input.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(168, 90, 90, 0.08);
+}
+
+.form-input.is-valid {
+  border-color: var(--success-border, #B8D4B8);
+  background: var(--success-bg, #EDF5ED);
+}
+.form-input.is-valid:focus {
+  box-shadow: 0 0 0 3px rgba(90, 138, 90, 0.08);
+}
+
+/* Текст под полем */
+.field-msg {
+  font-size: 12px;
+  min-height: 18px;
+  margin-top: 5px;
+  margin-left: 2px;
+  line-height: 1.4;
+  color: transparent;       /* скрыт по умолчанию */
+  transition: color 0.2s;
+}
+.field-msg.show-error { color: var(--danger, #A85A5A); }
+.field-msg.show-hint  { color: var(--ink3, #A8A69F); }
+
+/* Иконка внутри поля */
+.input-wrap { position: relative; }
+
+.input-wrap .form-input {
+  padding-right: 38px;      /* место под иконку */
+}
+
+.input-icon {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.form-input.is-valid  ~ .input-icon.ok  { opacity: 1; }
+.form-input.is-invalid ~ .input-icon.err { opacity: 1; }
+
+/* Индикатор силы пароля */
+.strength-wrap {
+  display: none;
+  margin-top: 8px;
+}
+.strength-wrap.visible { display: block; }
+
+.strength-track {
+  height: 3px;
+  background: var(--bg3, #DEDAD1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.strength-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.strength-label {
+  font-size: 11px;
+  color: var(--ink3, #A8A69F);
+  transition: color 0.2s;
+}
+
+/* Shake-анимация кнопки при неверном сабмите */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+.shake { animation: shake 0.35s ease; }

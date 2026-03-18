@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoRag — профиль</title>
+    <link rel="stylesheet" href="../static/css/global.css">
+    <link rel="stylesheet" href="../static/css/profile.css">
+  </head>
+
+  <body>
+
+    <header class="topbar">
+      <a href="welcome.html" class="logo">AlgoRag</a>
+    </header>
+
+    <div class="page-layout">
+
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="sidebar-avatar-row">
+            <div class="avatar">МИ</div>
+            <div class="avatar-info"><strong>Максим И.</strong><span>@maxim</span></div>
+          </div>
+          <a href="profile.html" class="sidebar-settings-link">Настройки профиля</a>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html"><span class="nav-icon">⊞</span> Главная</a>
+          <a href="roadmap.html"><span class="nav-icon">↓</span> Мой план</a>
+          <a href="task.html"><span class="nav-icon">→</span> Продолжить</a>
+          <a href="profile.html" class="active bottom"><span class="nav-icon">○</span> Профиль</a>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div class="profile-content">
+
+          <h2>Настройки профиля</h2>
+
+          <div class="form-group">
+            <label for="name">Имя</label>
+            <input class="form-input" type="text" id="name" value="Максим Иванов">
+          </div>
+
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input class="form-input" type="text" id="username" value="@maxim">
+          </div>
+
+          <hr class="section-divider">
+
+          <div class="form-group">
+            <label>Стиль объяснений</label>
+          </div>
+
+          <div class="level-cards profile-level-cards" id="profile-levels">
+            <div class="level-card">
+              <div class="level-radio-dot"></div>
+              <div>
+                <h3>Объясни как школьнику</h3>
+              </div>
+            </div>
+            <div class="level-card selected">
+              <div class="level-radio-dot"></div>
+              <div>
+                <h3>Объясни нормально</h3>
+              </div>
+            </div>
+            <div class="level-card">
+              <div class="level-radio-dot"></div>
+              <div>
+                <h3>Давай технически</h3>
+              </div>
+            </div>
+          </div>
+
+          <hr class="section-divider">
+
+          <button class="btn-primary profile-save-btn">Сохранить изменения</button>
+
+          <div style="margin-top: 36px;">
+            <p class="danger-zone-label">Опасная зона</p>
+            <button class="danger-btn" id="reset-btn">Сбросить весь прогресс</button>
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+
+    <script type="module">
+      import { initLevelCards } from '../js/ui.js';
+      initLevelCards(document.getElementById('profile-levels'));
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        if (confirm('Сбросить весь прогресс? Это действие нельзя отменить.')) {
+          // TODO: вызов API для сброса прогресса
+          alert('Прогресс сброшен.');
+        }
+      });
+    </script>
+
+  </body>
+
+</html>
