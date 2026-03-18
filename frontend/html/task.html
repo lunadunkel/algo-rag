@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AlgoRag — задача</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/task.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="welcome.html" class="logo">AlgoRag</a>
+    <span style="font-size: 12px; color: var(--ink3);">Массивы · Задача 3 из 12</span>
+  </header>
+
+  <div class="task-shell">
+
+    <!-- ── LEFT: задача ── -->
+    <div class="task-zone">
+
+      <div class="task-breadcrumb">
+        <a href="roadmap.html">Мой план</a> / Массивы: базовые операции
+      </div>
+
+      <div class="task-counter">Задача 3 из 12</div>
+
+      <h2 class="task-question">Что выведет этот код?</h2>
+      <p class="task-hint">Посмотри внимательно на индексы.</p>
+
+      <pre class="code-block"><code><span class="kw">arr</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+<span class="fn">print</span>(<span class="kw">arr</span>[<span class="num">2</span>])</code></pre>
+
+      <!-- Варианты ответа -->
+      <!-- data-correct="true" ставится на правильный вариант -->
+      <div class="options-list">
+        <div class="option-item" data-correct="false">
+          <div class="option-radio"></div>
+          <span class="option-text">1</span>
+        </div>
+        <div class="option-item" data-correct="false">
+          <div class="option-radio"></div>
+          <span class="option-text">2</span>
+        </div>
+        <div class="option-item" data-correct="true">
+          <div class="option-radio"></div>
+          <span class="option-text">3</span>
+        </div>
+        <div class="option-item" data-correct="false">
+          <div class="option-radio"></div>
+          <span class="option-text">4</span>
+        </div>
+      </div>
+
+      <button class="verify-btn" id="verify-btn">Проверить ответ</button>
+
+      <!-- Объяснение — появляется после проверки -->
+      <div class="explanation" id="explanation">
+        <div class="explanation-head">✓ Правильно!</div>
+        <p class="explanation-body">
+          В Python индексация начинается с 0.
+          Значит arr[0] = 1, arr[1] = 2, arr[2] = 3.
+          Ты обратился к третьему элементу по индексу 2 — это 3.
+        </p>
+      </div>
+
+      <div class="task-nav">
+        <button class="btn-small task-nav-btn">← Предыдущая</button>
+        <button class="btn-small task-nav-btn">Следующая →</button>
+      </div>
+
+    </div><!-- /.task-zone -->
+
+    <!-- ── RIGHT: чат ── -->
+    <aside class="chat-panel">
+
+      <div class="chat-header">
+        <div class="chat-header-title">AI-помощник</div>
+        <div class="chat-header-sub">Контекст задачи передан автоматически</div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg ai">
+          Привет! Готов помочь. Задай вопрос или нажми быструю кнопку.
+        </div>
+      </div>
+
+      <div class="quick-buttons">
+        <div class="quick-buttons-label">Быстрые вопросы</div>
+        <button class="quick-btn">Объясни проще</button>
+        <button class="quick-btn">Приведи аналогию из жизни</button>
+        <button class="quick-btn">Объясни по-другому</button>
+        <button class="quick-btn">Причём тут это вообще?</button>
+      </div>
+
+      <div class="chat-input-row">
+        <textarea
+          class="chat-input"
+          id="chat-input"
+          placeholder="Напиши вопрос..."
+          rows="1"
+        ></textarea>
+        <button class="chat-send-btn" id="chat-send">↑</button>
+      </div>
+
+    </aside>
+
+  </div><!-- /.task-shell -->
+
+  <script type="module">
+    import { initTask } from '../js/task.js';
+    initTask();
+  </script>
+
+</body>
+</html>

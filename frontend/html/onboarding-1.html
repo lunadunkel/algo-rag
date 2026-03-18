@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoRag — что ты уже знаешь?</title>
+    <link rel="stylesheet" href="../static/css/global.css">
+    <link rel="stylesheet" href="../static/css/onboarding.css">
+  </head>
+
+  <body>
+
+    <header class="topbar">
+      <span class="logo">AlgoRag</span>
+    </header>
+
+    <main>
+      <div class="onboarding-wrap">
+
+        <div class="step-pills">
+          <div class="step-pill active"></div>
+          <div class="step-pill"></div>
+          <div class="step-pill"></div>
+        </div>
+
+        <h2>Что тебе<br>уже знакомо?</h2>
+        <p class="subtitle">
+          Отметь темы, с которыми уже встречался.
+          Не переживай, если ничего — с этого и начнём.
+        </p>
+
+        <!-- Группа: Основы -->
+        <div class="topic-group">
+          <div class="topic-group-label">Основы</div>
+          <div class="checks-grid" id="checks-basic">
+            <div class="check-card">
+              <div class="check-box"></div>
+              <span class="check-label">Переменные и типы</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div>
+              <span class="check-label">Циклы и условия</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div>
+              <span class="check-label">Функции</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div>
+              <span class="check-label">Рекурсия</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Группа: Структуры данных -->
+        <div class="topic-group">
+          <div class="topic-group-label">Структуры данных</div>
+          <div class="checks-grid">
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Массивы</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Связные списки</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Стеки и очереди</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Хэш-таблицы</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Деревья</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Графы</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Группа: Алгоритмы -->
+        <div class="topic-group">
+          <div class="topic-group-label">Алгоритмы</div>
+          <div class="checks-grid">
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Сортировки</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Бинарный поиск</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Динамическое программирование</span>
+            </div>
+            <div class="check-card">
+              <div class="check-box"></div><span class="check-label">Жадные алгоритмы</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboarding-actions">
+          <a href="onboarding-2.html" class="btn-primary">Далее</a>
+        </div>
+
+      </div>
+    </main>
+
+    <script type="module">
+      import { initCheckCards } from '../static/js/ui.js';
+      initCheckCards(document.body);
+    </script>
+
+  </body>
+
+</html>

@@ -1,0 +1,67 @@
+/* welcome.css — экран приветствия */
+
+.welcome-wrap {
+  min-height: calc(100vh - 57px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 32px;
+}
+
+.welcome-h1 {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 1.1;
+  max-width: 520px;
+  margin-bottom: 18px;
+}
+
+.welcome-h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.welcome-sub {
+  font-size: 16px;
+  color: var(--ink2);
+  max-width: 400px;
+  line-height: 1.65;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.welcome-features {
+  display: flex;
+  gap: 36px;
+  margin-top: 60px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.feature-item { text-align: center; }
+
+.feature-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.feature-item p {
+  font-size: 12px;
+  color: var(--ink2);
+  max-width: 110px;
+  line-height: 1.45;
+}
