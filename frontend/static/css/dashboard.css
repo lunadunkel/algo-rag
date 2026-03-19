@@ -16,6 +16,12 @@
   align-items: start;
 }
 
+@media (max-width: 860px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Current topic card */
 .current-topic-card { margin-bottom: 16px; }
 .card-label {

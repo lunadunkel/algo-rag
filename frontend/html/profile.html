@@ -20,8 +20,8 @@
       <aside class="sidebar">
         <div class="sidebar-top">
           <div class="sidebar-avatar-row">
-            <div class="avatar">МИ</div>
-            <div class="avatar-info"><strong>Максим И.</strong><span>@maxim</span></div>
+            <div class="avatar">?</div>
+            <div class="avatar-info"><strong>…</strong><span>@…</span></div>
           </div>
           <a href="profile.html" class="sidebar-settings-link">Настройки профиля</a>
         </div>
@@ -40,12 +40,12 @@
 
           <div class="form-group">
             <label for="name">Имя</label>
-            <input class="form-input" type="text" id="name" value="Максим Иванов">
+            <input class="form-input" type="text" id="name" value="">
           </div>
 
           <div class="form-group">
             <label for="username">Username</label>
-            <input class="form-input" type="text" id="username" value="@maxim">
+            <input class="form-input" type="text" id="username" value="">
           </div>
 
           <hr class="section-divider">
@@ -90,13 +90,79 @@
     </div>
 
     <script type="module">
-      import { initLevelCards } from '../js/ui.js';
+      import { initLevelCards } from '../static/js/ui.js';
+      import { guardPage, loadUser, fillSidebar, logout, authHeaders } from '../static/js/auth.js';
+
+      const STYLE_KEYS = ['beginner', 'normal', 'technical'];
+      const styleMap   = { beginner: 0, normal: 1, technical: 2 };
+
+      if (!guardPage()) throw new Error('not auth');
+
+      const user = await loadUser();
+      if (!user) { logout(); throw new Error('no user'); }
+      fillSidebar(user);
+
+      // Заполняем поля формы реальными данными
+      document.getElementById('name').value     = user.name     || '';
+      document.getElementById('username').value = user.username || '';
+
+      // Выставляем активный стиль
+      const cards = document.querySelectorAll('#profile-levels .level-card');
+      cards.forEach((c, i) => c.classList.toggle('selected', i === (styleMap[user.learning_style] ?? 1)));
+
       initLevelCards(document.getElementById('profile-levels'));
 
-      document.getElementById('reset-btn').addEventListener('click', () => {
-        if (confirm('Сбросить весь прогресс? Это действие нельзя отменить.')) {
-          // TODO: вызов API для сброса прогресса
-          alert('Прогресс сброшен.');
+      // ── Сохранение изменений ────────────────────────────────────────────────
+      document.querySelector('.profile-save-btn').addEventListener('click', async () => {
+        const name     = document.getElementById('name').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const selectedIdx = [...cards].findIndex(c => c.classList.contains('selected'));
+        const learning_style = STYLE_KEYS[selectedIdx] || 'normal';
+
+        const saveBtn = document.querySelector('.profile-save-btn');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Сохраняем…';
+
+        try {
+          const res = await fetch('/api/profile', {
+            method: 'PUT',
+            headers: authHeaders(),
+            body: JSON.stringify({ name, username, learning_style }),
+          });
+          const data = await res.json();
+          if (data.ok) {
+            fillSidebar(data.user);
+            saveBtn.textContent = 'Сохранено ✓';
+            setTimeout(() => { saveBtn.textContent = 'Сохранить изменения'; saveBtn.disabled = false; }, 2000);
+          } else {
+            alert(data.detail || 'Ошибка сохранения');
+            saveBtn.textContent = 'Сохранить изменения';
+            saveBtn.disabled = false;
+          }
+        } catch {
+          alert('Нет связи с сервером');
+          saveBtn.textContent = 'Сохранить изменения';
+          saveBtn.disabled = false;
+        }
+      });
+
+      // ── Сброс прогресса ─────────────────────────────────────────────────────
+      document.getElementById('reset-btn').addEventListener('click', async () => {
+        if (!confirm('Сбросить весь прогресс? История вопросов будет удалена. Это нельзя отменить.')) return;
+
+        try {
+          const res = await fetch('/api/progress', {
+            method: 'DELETE',
+            headers: authHeaders(),
+          });
+          const data = await res.json();
+          if (data.ok) {
+            alert('Прогресс сброшен.');
+          } else {
+            alert(data.detail || 'Ошибка сброса');
+          }
+        } catch {
+          alert('Нет связи с сервером');
         }
       });
     </script>

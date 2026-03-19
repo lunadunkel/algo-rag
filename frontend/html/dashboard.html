@@ -42,7 +42,7 @@
 
         <div class="dash-greeting">
           <p class="eyebrow">Добро пожаловать</p>
-          <h2>Продолжаем, АлгоРегик</h2>
+          <h2 id="greeting-name">Продолжаем, АлгоРегик</h2>
         </div>
 
         <div class="dash-grid">
@@ -50,65 +50,49 @@
           <!-- Left column -->
           <div>
 
-            <!-- Current topic -->
+            <!-- Current topic — заполняется из /api/roadmap -->
             <div class="card current-topic-card">
               <p class="card-label">Для изучения дальше</p>
-              <h3 class="card-title">Массивы: базовые операции</h3>
-              <div class="progress-track">
-                <div class="progress-fill" style="width: 12.5%"></div>
-              </div>
+              <h3 class="card-title" id="current-topic-title">…</h3>
               <div class="progress-meta">
-                <span class="progress-pct">12.5%</span>
-                <span class="progress-rest">3005 задач</span>
+                <span class="progress-rest" id="topic-queries-count">0 вопросов задано</span>
               </div>
-              <a href="task.html" class="continue-pill">Продолжить →</a>
+              <a href="task.html?topic=algorithms" class="continue-pill" id="continue-link">Продолжить →</a>
             </div>
 
             <!-- Activity -->
             <div class="card">
               <p class="card-label" style="margin-bottom: 14px;">Недавняя активность</p>
-              <p class="activity-text">
-                Вчера — 3 задачи по теме «Что такое алгоритм»<br>
-                <span style="color: var(--ink3);">Серия: 2 дня подряд</span>
-              </p>
+              <p class="activity-text" id="activity-text">Загрузка...</p>
             </div>
 
           </div>
 
-          <!-- Right column: topics -->
+          <!-- Right column -->
           <div class="card">
-            <p class="card-label" style="margin-bottom: 16px;">Изученные темы</p>
+            <p class="card-label" style="margin-bottom: 16px;">Профиль обучения</p>
 
             <div class="topic-row">
-              <div class="icon-tile ic-blue">📊</div>
+              <div class="icon-tile ic-blue">📚</div>
               <div class="topic-info">
-                <div class="topic-name">Структуры данных</div>
-                <div class="topic-pct">5% прогресс</div>
-                <div class="progress-mini-track">
-                  <div class="progress-mini-fill" style="width: 5%"></div>
-                </div>
+                <div class="topic-name">Знакомые темы</div>
+                <div class="topic-pct" id="known-topics-text">—</div>
               </div>
             </div>
 
             <div class="topic-row">
               <div class="icon-tile ic-neutral">⚙</div>
               <div class="topic-info">
-                <div class="topic-name">Алгоритмы</div>
-                <div class="topic-pct">2% прогресс</div>
-                <div class="progress-mini-track">
-                  <div class="progress-mini-fill" style="width: 2%"></div>
-                </div>
+                <div class="topic-name">Стиль объяснений</div>
+                <div class="topic-pct" id="learning-style-text">—</div>
               </div>
             </div>
 
             <div class="topic-row">
               <div class="icon-tile ic-amber">✦</div>
               <div class="topic-info">
-                <div class="topic-name">Советы</div>
-                <div class="topic-pct">75% прогресс</div>
-                <div class="progress-mini-track">
-                  <div class="progress-mini-fill" style="width: 75%; background: var(--green-icon);"></div>
-                </div>
+                <div class="topic-name">Вопросов задано</div>
+                <div class="topic-pct" id="total-queries-text">0</div>
               </div>
             </div>
 
@@ -119,6 +103,64 @@
       </main>
 
     </div><!-- /.page-layout -->
+
+  <script type="module">
+    import { guardPage, loadUser, fillSidebar, logout, authHeaders } from '../static/js/auth.js';
+
+    const STYLE_LABELS = {
+      beginner:  'Как школьнику',
+      normal:    'Нормально',
+      technical: 'Технически',
+    };
+
+    if (guardPage()) {
+      Promise.all([
+        loadUser(),
+        fetch('/api/progress', { headers: authHeaders() })
+          .then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch('/api/roadmap', { headers: authHeaders() })
+          .then(r => r.ok ? r.json() : null).catch(() => null),
+      ]).then(([user, progress, roadmap]) => {
+        if (!user) { logout(); return; }
+
+        fillSidebar(user);
+
+        // Приветствие
+        const greetEl = document.getElementById('greeting-name');
+        if (greetEl) greetEl.textContent = `Продолжаем, ${user.name || user.username}`;
+
+        // Вопросов задано
+        const total = progress?.total_queries ?? 0;
+        document.getElementById('topic-queries-count').textContent = `${total} вопросов задано`;
+        document.getElementById('total-queries-text').textContent = total;
+
+        // Активность
+        const actEl = document.getElementById('activity-text');
+        actEl.textContent = total === 0
+          ? 'Ещё нет активности — задай первый вопрос!'
+          : `Всего задано вопросов: ${total}`;
+
+        // Текущий топик из роадмапа
+        const currentTopic = roadmap?.topics?.find(t => t.status === 'current');
+        if (currentTopic) {
+          document.getElementById('current-topic-title').textContent = currentTopic.title;
+          document.getElementById('continue-link').href = `task.html?topic=${currentTopic.url_topic}`;
+        } else {
+          document.getElementById('current-topic-title').textContent = 'Всё изучено!';
+          document.getElementById('continue-link').style.display = 'none';
+        }
+
+        // Известные темы
+        const topics = user.known_topics || [];
+        document.getElementById('known-topics-text').textContent =
+          topics.length > 0 ? topics.join(', ') : 'Не указано';
+
+        // Стиль
+        document.getElementById('learning-style-text').textContent =
+          STYLE_LABELS[user.learning_style] || 'Нормально';
+      });
+    }
+  </script>
 
   </body>
 

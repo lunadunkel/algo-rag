@@ -232,40 +232,49 @@ export function initRegistrationForm(formId) {
 
 // ─── Успешная отправка ────────────────────────────────────────────────────────
 
-function onFormValid(form) {
+async function onFormValid(form) {
   const getValue = rule => form.querySelector(`[data-validate="${rule}"]`)?.value.trim();
+  const submitBtn = form.querySelector('[type="submit"]');
 
-  const data = {
+  const known_topics   = JSON.parse(sessionStorage.getItem('onb_topics') || '[]');
+  const learning_style = sessionStorage.getItem('onb_style') || 'normal';
+
+  const body = {
     name:     getValue('name'),
     email:    getValue('email'),
     username: getValue('username'),
-    // пароль не логируем, только в теле запроса
+    password: form.querySelector('[data-validate="password"]').value,
+    known_topics,
+    learning_style,
   };
 
-  console.log('validate.js: форма валидна', data);
+  if (submitBtn) submitBtn.disabled = true;
 
-  // TODO: подключить бэкенд
-  // fetch('/api/register', {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify({
-  //     ...data,
-  //     password: form.querySelector('[data-validate="password"]').value,
-  //   }),
-  // })
-  // .then(res => res.json())
-  // .then(json => {
-  //   if (json.ok) {
-  //     window.location.href = 'dashboard.html';
-  //   } else {
-  //     // Серверная ошибка на конкретном поле:
-  //     const input = form.querySelector(`[data-validate="${json.field}"]`);
-  //     if (input) setFieldState(input, 'invalid', json.message);
-  //   }
-  // })
-  // .catch(() => {
-  //   // Сетевая ошибка — показать глобальный баннер
-  // });
+  try {
+    const res  = await fetch('/api/register', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(body),
+    });
+    const json = await res.json();
 
-  window.location.href = 'dashboard.html';
+    if (json.ok) {
+      localStorage.setItem('algorag_token', json.token);
+      sessionStorage.removeItem('onb_topics');
+      sessionStorage.removeItem('onb_style');
+      window.location.href = 'dashboard.html';
+    } else {
+      // Показываем ошибку под нужным полем если сервер вернул field
+      if (json.field) {
+        const input = form.querySelector(`[data-validate="${json.field}"]`);
+        if (input) setFieldState(input, 'invalid', json.detail || 'Уже занято');
+      } else {
+        alert(json.detail || 'Ошибка регистрации');
+      }
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  } catch {
+    alert('Нет связи с сервером');
+    if (submitBtn) submitBtn.disabled = false;
+  }
 }

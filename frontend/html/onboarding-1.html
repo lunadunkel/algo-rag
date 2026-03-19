@@ -98,7 +98,7 @@
         </div>
 
         <div class="onboarding-actions">
-          <a href="onboarding-2.html" class="btn-primary">Далее</a>
+          <button id="next-btn" class="btn-primary">Далее</button>
         </div>
 
       </div>
@@ -107,6 +107,13 @@
     <script type="module">
       import { initCheckCards } from '../static/js/ui.js';
       initCheckCards(document.body);
+
+      document.getElementById('next-btn').addEventListener('click', () => {
+        const selected = [...document.querySelectorAll('.check-card.is-checked')]
+          .map(card => card.querySelector('.check-label').textContent.trim());
+        sessionStorage.setItem('onb_topics', JSON.stringify(selected));
+        window.location.href = 'onboarding-2.html';
+      });
     </script>
 
   </body>

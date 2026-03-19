@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AlgoRag — задача</title>
-  <link rel="stylesheet" href="../css/global.css">
-  <link rel="stylesheet" href="../css/task.css">
+  <link rel="stylesheet" href="../static/css/global.css">
+  <link rel="stylesheet" href="../static/css/task.css">
 </head>
 <body>
 
   <header class="topbar">
     <a href="welcome.html" class="logo">AlgoRag</a>
-    <span style="font-size: 12px; color: var(--ink3);">Массивы · Задача 3 из 12</span>
+    <span id="topbar-meta" style="font-size: 12px; color: var(--ink3);"></span>
   </header>
 
   <div class="task-shell">
@@ -20,53 +20,28 @@
     <div class="task-zone">
 
       <div class="task-breadcrumb">
-        <a href="roadmap.html">Мой план</a> / Массивы: базовые операции
+        <a href="roadmap.html">Мой план</a> / <span id="breadcrumb-topic"></span>
       </div>
 
-      <div class="task-counter">Задача 3 из 12</div>
+      <div class="task-counter" id="task-counter"></div>
 
-      <h2 class="task-question">Что выведет этот код?</h2>
-      <p class="task-hint">Посмотри внимательно на индексы.</p>
+      <h2 class="task-question" id="task-question"></h2>
+      <p class="task-hint" id="task-hint"></p>
 
-      <pre class="code-block"><code><span class="kw">arr</span> = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
-<span class="fn">print</span>(<span class="kw">arr</span>[<span class="num">2</span>])</code></pre>
+      <pre class="code-block" id="code-block" style="display:none"><code id="code-content"></code></pre>
 
-      <!-- Варианты ответа -->
-      <!-- data-correct="true" ставится на правильный вариант -->
-      <div class="options-list">
-        <div class="option-item" data-correct="false">
-          <div class="option-radio"></div>
-          <span class="option-text">1</span>
-        </div>
-        <div class="option-item" data-correct="false">
-          <div class="option-radio"></div>
-          <span class="option-text">2</span>
-        </div>
-        <div class="option-item" data-correct="true">
-          <div class="option-radio"></div>
-          <span class="option-text">3</span>
-        </div>
-        <div class="option-item" data-correct="false">
-          <div class="option-radio"></div>
-          <span class="option-text">4</span>
-        </div>
-      </div>
+      <div class="options-list" id="options-list"></div>
 
       <button class="verify-btn" id="verify-btn">Проверить ответ</button>
 
-      <!-- Объяснение — появляется после проверки -->
       <div class="explanation" id="explanation">
-        <div class="explanation-head">✓ Правильно!</div>
-        <p class="explanation-body">
-          В Python индексация начинается с 0.
-          Значит arr[0] = 1, arr[1] = 2, arr[2] = 3.
-          Ты обратился к третьему элементу по индексу 2 — это 3.
-        </p>
+        <div class="explanation-head" id="expl-head"></div>
+        <p class="explanation-body" id="expl-body"></p>
       </div>
 
       <div class="task-nav">
-        <button class="btn-small task-nav-btn">← Предыдущая</button>
-        <button class="btn-small task-nav-btn">Следующая →</button>
+        <button class="btn-small task-nav-btn" id="prev-btn">← Предыдущая</button>
+        <button class="btn-small task-nav-btn" id="next-btn">Следующая →</button>
       </div>
 
     </div><!-- /.task-zone -->
@@ -108,7 +83,7 @@
   </div><!-- /.task-shell -->
 
   <script type="module">
-    import { initTask } from '../js/task.js';
+    import { initTask } from '../static/js/task.js';
     initTask();
   </script>
 

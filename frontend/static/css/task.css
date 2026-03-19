@@ -171,6 +171,32 @@
   margin-top: 24px;
 }
 
+/* Кнопка завершения раздела */
+#next-btn.finish-btn {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+  font-weight: 500;
+}
+#next-btn.finish-btn:hover { opacity: 0.85; }
+
+/* ── Экран завершения раздела ── */
+.completion-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  gap: 12px;
+}
+.completion-icon   { font-size: 56px; line-height: 1; margin-bottom: 8px; }
+.completion-title  { font-size: 26px; font-weight: 600; margin: 0; }
+.completion-subtitle { font-size: 15px; color: var(--ink2); margin: 0; }
+.completion-stats  { font-size: 14px; color: var(--ink3); margin: 4px 0 16px; }
+.completion-actions { display: flex; flex-direction: column; gap: 10px; width: 260px; }
+.completion-btn    { width: 100%; text-align: center; }
+
 /* ── Right: chat panel ── */
 .chat-panel {
   width: 320px;
@@ -208,6 +234,14 @@
   border-radius: 0 10px 10px 10px;
   padding: 10px 12px;
 }
+.chat-msg.typing {
+  color: var(--ink3);
+  font-style: italic;
+  padding: 10px 12px;
+  background: var(--bg2);
+  border-radius: 0 10px 10px 10px;
+}
+
 .chat-msg.user {
   background: var(--ink);
   color: var(--surface);
@@ -215,6 +249,43 @@
   padding: 10px 12px;
   align-self: flex-end;
   font-weight: 400;
+}
+
+/* Markdown-форматирование внутри AI-сообщений */
+.chat-msg.ai ul,
+.chat-msg.ai ol {
+  margin: 6px 0 6px 18px;
+  padding: 0;
+}
+.chat-msg.ai li { margin-bottom: 3px; }
+.chat-msg.ai strong { font-weight: 600; }
+.chat-msg.ai em { font-style: italic; }
+.chat-msg.ai code {
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* Блок кода ```python ... ``` */
+.chat-msg.ai pre {
+  background: #1e1e2e;
+  border-radius: 8px;
+  margin: 8px 0;
+  overflow-x: auto;
+}
+.chat-msg.ai pre code {
+  display: block;
+  padding: 12px 14px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #cdd6f4;
+  background: transparent;
+  border: none;
+  white-space: pre;
 }
 
 .quick-buttons {

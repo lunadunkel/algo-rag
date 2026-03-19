@@ -55,7 +55,7 @@
 
         <div class="onboarding-actions">
           <a href="onboarding-1.html" class="btn-ghost">Назад</a>
-          <a href="onboarding-3.html" class="btn-primary">Далее</a>
+          <button id="next-btn" class="btn-primary">Далее</button>
         </div>
 
       </div>
@@ -64,6 +64,19 @@
     <script type="module">
       import { initLevelCards } from '../static/js/ui.js';
       initLevelCards(document.getElementById('level-cards'));
+
+      const STYLE_MAP = {
+        'Объясни как школьнику': 'beginner',
+        'Объясни нормально':     'normal',
+        'Давай технически':      'technical',
+      };
+
+      document.getElementById('next-btn').addEventListener('click', () => {
+        const selected = document.querySelector('.level-card.selected');
+        const label    = selected?.querySelector('h3')?.textContent.trim() || 'Объясни нормально';
+        sessionStorage.setItem('onb_style', STYLE_MAP[label] || 'normal');
+        window.location.href = 'onboarding-3.html';
+      });
     </script>
 
   </body>

@@ -1,1 +1,19 @@
 selenium
+beautifulsoup4
+requests
+pdfplumber
+
+# Backend
+fastapi
+uvicorn[standard]
+python-dotenv
+python-jose[cryptography]
+pydantic
+
+# RAG / Embeddings
+sentence-transformers<5.0
+faiss-cpu==1.9.0
+numpy<2
+
+# LLM
+mistralai

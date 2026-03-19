@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AlgoRag — мой план</title>
-  <link rel="stylesheet" href="../css/global.css">
-  <link rel="stylesheet" href="../css/roadmap.css">
+  <link rel="stylesheet" href="../static/css/global.css">
+  <link rel="stylesheet" href="../static/css/roadmap.css">
 </head>
 <body>
 
@@ -18,8 +18,8 @@
     <aside class="sidebar">
       <div class="sidebar-top">
         <div class="sidebar-avatar-row">
-          <div class="avatar">МИ</div>
-          <div class="avatar-info"><strong>Максим И.</strong><span>@maxim</span></div>
+          <div class="avatar">?</div>
+          <div class="avatar-info"><strong>...</strong><span>@...</span></div>
         </div>
         <a href="profile.html" class="sidebar-settings-link">Настройки профиля</a>
       </div>
@@ -35,87 +35,91 @@
       <div class="roadmap-header">
         <p class="eyebrow">Персональный маршрут</p>
         <h2>Твой план обучения</h2>
-        <p>Темы идут по порядку — каждая готовит тебя к следующей.</p>
+        <p id="roadmap-subtitle">Темы идут по порядку — каждая готовит тебя к следующей.</p>
       </div>
 
-      <div class="roadmap-list">
-
-        <!-- 1 — Пройдено -->
-        <div class="roadmap-item">
-          <div class="roadmap-spine">
-            <div class="roadmap-dot done">✓</div>
-            <div class="roadmap-line"></div>
-          </div>
-          <div class="roadmap-content">
-            <div class="roadmap-title-row">
-              <span class="roadmap-title">Что такое алгоритм</span>
-              <span class="badge badge-done">Пройдено</span>
-            </div>
-            <div class="roadmap-meta">Введение · 5 задач</div>
-          </div>
+      <div class="roadmap-list" id="roadmap-list">
+        <!-- Скелетон пока грузится -->
+        <div class="roadmap-item" style="opacity:.4">
+          <div class="roadmap-spine"><div class="roadmap-dot">…</div><div class="roadmap-line"></div></div>
+          <div class="roadmap-content"><div class="roadmap-title-row"><span class="roadmap-title">Загрузка…</span></div></div>
         </div>
-
-        <!-- 2 — В процессе -->
-        <div class="roadmap-item">
-          <div class="roadmap-spine">
-            <div class="roadmap-dot current">›</div>
-            <div class="roadmap-line"></div>
-          </div>
-          <div class="roadmap-content">
-            <div class="roadmap-title-row">
-              <span class="roadmap-title">Массивы: базовые операции</span>
-              <span class="badge badge-active">В процессе</span>
-            </div>
-            <div class="roadmap-meta">Структуры данных · 12 задач</div>
-            <a href="task.html" class="roadmap-go-btn">Продолжить →</a>
-          </div>
-        </div>
-
-        <!-- 3–7 — Не начато -->
-        <div class="roadmap-item">
-          <div class="roadmap-spine"><div class="roadmap-dot">3</div><div class="roadmap-line"></div></div>
-          <div class="roadmap-content">
-            <div class="roadmap-title-row"><span class="roadmap-title muted">Двумерные массивы</span><span class="badge badge-locked">Не начато</span></div>
-            <div class="roadmap-meta">Структуры данных · 8 задач</div>
-          </div>
-        </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-spine"><div class="roadmap-dot">4</div><div class="roadmap-line"></div></div>
-          <div class="roadmap-content">
-            <div class="roadmap-title-row"><span class="roadmap-title muted">Связные списки</span><span class="badge badge-locked">Не начато</span></div>
-            <div class="roadmap-meta">Структуры данных · 10 задач</div>
-          </div>
-        </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-spine"><div class="roadmap-dot">5</div><div class="roadmap-line"></div></div>
-          <div class="roadmap-content">
-            <div class="roadmap-title-row"><span class="roadmap-title muted">Стеки и очереди</span><span class="badge badge-locked">Не начато</span></div>
-            <div class="roadmap-meta">Структуры данных · 9 задач</div>
-          </div>
-        </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-spine"><div class="roadmap-dot">6</div><div class="roadmap-line"></div></div>
-          <div class="roadmap-content">
-            <div class="roadmap-title-row"><span class="roadmap-title muted">Хэш-таблицы</span><span class="badge badge-locked">Не начато</span></div>
-            <div class="roadmap-meta">Структуры данных · 11 задач</div>
-          </div>
-        </div>
-
-        <div class="roadmap-item">
-          <div class="roadmap-spine"><div class="roadmap-dot">7</div></div>
-          <div class="roadmap-content">
-            <div class="roadmap-title-row"><span class="roadmap-title muted">Бинарный поиск</span><span class="badge badge-locked">Не начато</span></div>
-            <div class="roadmap-meta">Алгоритмы · 8 задач</div>
-          </div>
-        </div>
-
-      </div><!-- /.roadmap-list -->
+      </div>
     </main>
 
   </div>
+
+  <script type="module">
+    import { guardPage, loadUser, fillSidebar, logout, authHeaders } from '../static/js/auth.js';
+
+    if (!guardPage()) throw new Error('not auth');
+
+    const user = await loadUser();
+    if (!user) { logout(); throw new Error('no user'); }
+    fillSidebar(user);
+
+    // ── Загружаем роадмап с сервера ────────────────────────────────────────────
+    const res = await fetch('/api/roadmap', { headers: authHeaders() });
+    if (!res.ok) { console.error('roadmap fetch failed', res.status); }
+    const data = await res.json();
+
+    const topics = data.topics || [];
+    const doneCount = topics.filter(t => t.status === 'done').length;
+
+    // Подзаголовок с персонализацией
+    const sub = document.getElementById('roadmap-subtitle');
+    if (doneCount > 0) {
+      sub.textContent = `Ты уже знаешь ${doneCount} из ${topics.length} тем — они отмечены как пройденные.`;
+    }
+
+    // ── Рендер ────────────────────────────────────────────────────────────────
+    const list = document.getElementById('roadmap-list');
+    list.innerHTML = '';
+
+    topics.forEach((topic, idx) => {
+      const isLast = idx === topics.length - 1;
+      const div = document.createElement('div');
+      div.className = 'roadmap-item';
+
+      let dotClass = 'roadmap-dot';
+      let dotContent = topic.number;
+      let badgeClass = 'badge badge-locked';
+      let badgeText  = 'Не начато';
+      let titleClass = 'roadmap-title muted';
+      let actionHtml = '';
+
+      if (topic.status === 'done') {
+        dotClass   += ' done';
+        dotContent  = '✓';
+        badgeClass  = 'badge badge-done';
+        badgeText   = 'Пройдено';
+        titleClass  = 'roadmap-title';
+      } else if (topic.status === 'current') {
+        dotClass   += ' current';
+        dotContent  = '›';
+        badgeClass  = 'badge badge-active';
+        badgeText   = 'В процессе';
+        titleClass  = 'roadmap-title';
+        actionHtml  = `<a href="task.html?topic=${topic.url_topic}" class="roadmap-go-btn">Продолжить →</a>`;
+      }
+
+      div.innerHTML = `
+        <div class="roadmap-spine">
+          <div class="${dotClass}">${dotContent}</div>
+          ${isLast ? '' : '<div class="roadmap-line"></div>'}
+        </div>
+        <div class="roadmap-content">
+          <div class="roadmap-title-row">
+            <span class="${titleClass}">${topic.title}</span>
+            <span class="${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="roadmap-meta">${topic.category} · ${topic.tasks} задач</div>
+          ${actionHtml}
+        </div>`;
+
+      list.appendChild(div);
+    });
+  </script>
 
 </body>
 </html>

@@ -20,29 +20,57 @@
 
         <h2>Вход</h2>
 
-
-        <div class="level-cards" id="level-cards">
-          <div class="form-group">
-            <label for="name">Логин или почта</label>
-            <input class="form-input" type="text" id="name">
+        <form id="login-form" novalidate>
+          <div class="level-cards">
+            <div class="form-group">
+              <label for="login-email">Логин или почта</label>
+              <input class="form-input" type="text" id="login-email" autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Пароль</label>
+              <input class="form-input" type="password" id="login-password" autocomplete="current-password">
+            </div>
+            <p id="login-error" style="color:#C87878; display:none; margin:0; font-size:14px;"></p>
           </div>
-          <div class="form-group">
-            <label for="name">Пароль</label>
-            <input class="form-input" type="password" id="name">
-          </div>
-        </div>
 
-        <div class="onboarding-actions">
-          <a href="welcome.html" class="btn-ghost">Назад</a>
-          <a href="dashboard.html" class="btn-primary">Войти</a>
-        </div>
+          <div class="onboarding-actions">
+            <a href="welcome.html" class="btn-ghost">Назад</a>
+            <button type="submit" class="btn-primary">Войти</button>
+          </div>
+        </form>
 
       </div>
     </main>
 
     <script type="module">
-      import { initLevelCards } from '../js/ui.js';
-      initLevelCards(document.getElementById('level-cards'));
+      import { apiLogin, setToken } from '../static/js/auth.js';
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email    = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        const errorEl  = document.getElementById('login-error');
+
+        if (!email || !password) {
+          errorEl.textContent = 'Заполни все поля';
+          errorEl.style.display = 'block';
+          return;
+        }
+
+        try {
+          const data = await apiLogin(email, password);
+          if (data.ok) {
+            setToken(data.token);
+            window.location.href = 'dashboard.html';
+          } else {
+            errorEl.textContent = data.detail || 'Неверный логин или пароль';
+            errorEl.style.display = 'block';
+          }
+        } catch {
+          errorEl.textContent = 'Нет связи с сервером';
+          errorEl.style.display = 'block';
+        }
+      });
     </script>
 
   </body>

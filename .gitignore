@@ -209,3 +209,5 @@ frontend/.DS_Store
 
 
 venv
+# Claude Code
+.claude/
